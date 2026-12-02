@@ -24,7 +24,7 @@ jobs:
       - name: Build dmg
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx electron-builder --mac dmg --publish never
+        run: npx electron-builder --mac dmg --universal --publish never
 
       - name: Upload dmg artifact
         uses: actions/upload-artifact@v4
