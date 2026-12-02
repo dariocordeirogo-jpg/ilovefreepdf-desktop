@@ -21,13 +21,15 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Build dmg
+      - name: Build dmg (universal)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx electron-builder --mac dmg --universal --publish never
 
-      - name: Upload dmg artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: iLoveFreePDF-mac-dmg
-          path: dist/*.dmg
+      - name: Publish to release "latest-mac"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp dist/iLoveFreePDF-*.dmg /tmp/iLoveFreePDF.dmg
+          gh release create latest-mac --title "iLoveFreePDF para Mac" --notes "Download do iLoveFreePDF Desktop (Intel + Apple Silicon). Abra o .dmg e arraste o app para Aplicativos." --latest || true
+          gh release upload latest-mac /tmp/iLoveFreePDF.dmg --clobber
