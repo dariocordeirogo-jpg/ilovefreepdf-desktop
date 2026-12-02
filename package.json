@@ -1,0 +1,21 @@
+{
+  "name": "ilovefreepdf-desktop",
+  "productName": "iLoveFreePDF",
+  "version": "1.0.0",
+  "description": "iLoveFreePDF para desktop: todas as ferramentas de PDF em uma janela nativa, com botão Voltar e abertura de arquivos do sistema.",
+  "main": "main.js",
+  "author": "iLoveFreePDF",
+  "license": "Proprietary",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "dist:all": "electron-builder --win --mac"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  }
+}

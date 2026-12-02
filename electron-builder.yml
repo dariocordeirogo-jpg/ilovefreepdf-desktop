@@ -1,0 +1,90 @@
+appId: com.br.ilovefreepdf.desktop
+productName: iLoveFreePDF
+copyright: iLoveFreePDF
+
+directories:
+  output: dist
+  buildResources: .
+
+files:
+  - main.js
+  - preload.js
+  - package.json
+  - icon.png
+
+icon: icon.png
+
+win:
+  target:
+    - target: nsis
+      arch: [x64, arm64]
+  # assinatura de código opcional (ambiente CSC_LINK/CSC_KEY_PASSWORD)
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  shortcutName: iLoveFreePDF
+
+mac:
+  target:
+    - dmg
+  category: public.app-category.productivity
+  # Document types: associa PDF e imagens ao app no macOS
+  extendInfo:
+    CFBundleDocumentTypes:
+      - CFBundleTypeName: PDF Document
+        CFBundleTypeRole: Viewer
+        LSHandlerRank: Alternate
+        LSItemContentTypes: [com.adobe.pdf]
+      - CFBundleTypeName: JPEG Image
+        CFBundleTypeRole: Viewer
+        LSHandlerRank: Alternate
+        LSItemContentTypes: [public.jpeg]
+      - CFBundleTypeName: PNG Image
+        CFBundleTypeRole: Viewer
+        LSHandlerRank: Alternate
+        LSItemContentTypes: [public.png]
+      - CFBundleTypeName: WebP Image
+        CFBundleTypeRole: Viewer
+        LSHandlerRank: Alternate
+        LSItemContentTypes: [org.webmproject.webp]
+      - CFBundleTypeName: HEIC Image
+        CFBundleTypeRole: Viewer
+        LSHandlerRank: Alternate
+        LSItemContentTypes: [public.heic]
+      - CFBundleTypeName: TIFF Image
+        CFBundleTypeRole: Viewer
+        LSHandlerRank: Alternate
+        LSItemContentTypes: [public.tiff]
+
+# Windows: associa as extensões no instalador
+fileAssociations:
+  - ext: pdf
+    name: PDF Document
+    role: Viewer
+    mimeType: application/pdf
+  - ext: jpg
+    name: JPEG Image
+    role: Viewer
+    mimeType: image/jpeg
+  - ext: jpeg
+    name: JPEG Image
+    role: Viewer
+    mimeType: image/jpeg
+  - ext: png
+    name: PNG Image
+    role: Viewer
+    mimeType: image/png
+  - ext: webp
+    name: WebP Image
+    role: Viewer
+    mimeType: image/webp
+  - ext: bmp
+    name: BMP Image
+    role: Viewer
+    mimeType: image/bmp
+  - ext: heic
+    name: HEIC Image
+    role: Viewer
+    mimeType: image/heic
